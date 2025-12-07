@@ -56,7 +56,6 @@ shape = SubResource("RectangleShape2D_h3v8w")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("6_v0a0k")]
 z_index = -1
-position = Vector2(0, 8)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0, 0, 0, 1)
