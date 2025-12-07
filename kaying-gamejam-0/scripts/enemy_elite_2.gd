@@ -23,7 +23,7 @@ var interaction_active = false
 
 # --- 场景引用 ---
 @export var ARROW_SCENE: PackedScene = preload("res://scenes/Arrow.tscn")
-@export var basic_enemy_scene: PackedScene = preload("res://scenes/Enemy.tscn")
+@export var basic_enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var evidence_id: String = "diary_remnant"
 
 

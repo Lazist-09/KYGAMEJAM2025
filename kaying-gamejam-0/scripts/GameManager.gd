@@ -237,7 +237,7 @@ func return_to_main_menu():
 
 	# 👇 关键修改：不切换场景，而是加载主菜单 UI
 	if main:
-		main.load_ui("res://scenes/MainMenu.tscn")
+		main.load_ui("res://scenes/mainmenu.tscn")
 	
 	# 可选：隐藏玩家和房间
 	if main and main.player_instance:

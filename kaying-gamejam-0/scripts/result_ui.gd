@@ -43,5 +43,5 @@ func _on_return_pressed():
 		# 保底：直接加载主菜单 UI
 		var main = get_node_or_null("/root/Main")
 		if main:
-			main.load_ui("res://scenes/MainMenu.tscn")
+			main.load_ui("res://scenes/mainmenu.tscn")
 	visible = false  # 隐藏自己

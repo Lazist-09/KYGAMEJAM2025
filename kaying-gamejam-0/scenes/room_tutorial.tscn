@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://bdf0tqg8r0tdd"]
+[gd_scene load_steps=10 format=4 uid="uid://bdf0tqg8r0tdd"]
 
 [ext_resource type="Script" uid="uid://dudkcm2jh7qhl" path="res://scripts/room_puzzle.gd" id="1_fokyu"]
 [ext_resource type="TileSet" uid="uid://hfisc5p6ddwr" path="res://resourses/Tile.tres" id="2_3t2re"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://23fspxu80yd1" path="res://scenes/parallax_background.tscn" id="5_sjpnf"]
 [ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="6_0t74g"]
 [ext_resource type="PackedScene" uid="uid://fp00avaex6sc" path="res://scenes/enemy.tscn" id="8_sjpnf"]
-[ext_resource type="PackedScene" uid="uid://dpyxewpk2kxww" path="res://scenes/BaseStation.tscn" id="9_0t74g"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xfvo1"]
 
@@ -74,5 +73,3 @@ position = Vector2(-1646, -175)
 
 [node name="enemy" parent="." instance=ExtResource("8_sjpnf")]
 position = Vector2(-481, -66)
-
-[node name="BaseStation" parent="." instance=ExtResource("9_0t74g")]
