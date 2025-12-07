@@ -5,7 +5,7 @@ class_name BaseStation
 # --- 节点引用/常量 ---
 const REWARD_SCENE = preload("res://scenes/enemy.tscn") 
 
-@export var survival_time: float = 10.0 # 生存挑战持续时间 (秒)
+@export var survival_time: float = 60.0 # 生存挑战持续时间 (秒)
 @export var reward_drop_offset: Vector2 = Vector2(50, 0) # 奖励掉落相对于基站的位置
 
 var is_challenge_active = false

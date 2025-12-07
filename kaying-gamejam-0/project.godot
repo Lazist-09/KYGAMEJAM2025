@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="kaying_gamejam (Copy)"
-run/main_scene="res://scenes/main.tscn"
+config/name="kaying_gamejam_0"
+run/main_scene="uid://c3cnldq1i3pth"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://resourses/icon.svg"
 

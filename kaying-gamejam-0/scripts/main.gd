@@ -17,7 +17,7 @@ func _ready():
 	# 设置为默认鼠标形状（0 表示 ARROW）
 	Input.set_custom_mouse_cursor(cursor_texture, Input.CURSOR_ARROW)
 	
-	load_ui("res://scenes/MainMenu.tscn")
+	load_ui("res://scenes/mainmenu.tscn")
 
 
 # ===== 玩家管理 =====
@@ -25,7 +25,7 @@ func _ready():
 
 func _create_player():
 	if player_instance == null:
-		var player_scene = preload("res://scenes/Player.tscn")
+		var player_scene = preload("res://scenes/player.tscn")
 		player_instance = player_scene.instantiate()
 		room_container.add_child(player_instance)
 		

@@ -26,6 +26,7 @@ enum GameResult {
 }
 
 # --- 游戏状态变量 ---
+var _current_notification: Node = null  # ← 新增：跟踪当前正在显示的通知
 var current_node_container = null
 var collected_evidence: int = 0
 var light_nodes: int = 100
@@ -143,12 +144,12 @@ func _generate_room_sequence():
 
 	# 1. 定义所有可能的普通房间（不含 Boss 和 Guard）
 	var base_rooms : Array[String] = [
-		#"res://scenes/room_puzzle_1.tscn",
-		#"res://scenes/room_elite_1.tscn",
-		###"res://scenes/room_guard_1.tscn",  # ← Guard 不放在这里！
-		#"res://scenes/room_elite_2.tscn",
-		#"res://scenes/room_puzzle_2.tscn",
-		#"res://scenes/room_puzzle_3.tscn",
+		"res://scenes/room_puzzle_1.tscn",
+		"res://scenes/room_elite_1.tscn",
+		##"res://scenes/room_guard_1.tscn",  # ← Guard 不放在这里！
+		"res://scenes/room_elite_2.tscn",
+		"res://scenes/room_puzzle_2.tscn",
+		"res://scenes/room_puzzle_3.tscn",
 	
 	]
 
@@ -347,23 +348,34 @@ func _process_notification_queue():
 
 # 显示单条通知
 func _show_single_notification(message: String):
+	# 如果已有通知在显示，直接替换内容（或丢弃）
+	if _current_notification and is_instance_valid(_current_notification):
+		# 方案 A：替换文本（推荐，避免频繁创建/销毁）
+		var label = _current_notification.get_node("MessageLabel")
+		if label:
+			label.text = message
+		# 重置动画（可选）
+		var anim_player = _current_notification.get_node("AnimationPlayer")
+		if anim_player and anim_player.has_method("play"):
+			anim_player.play("SlideInAndOut")
+		return
+
+	# 否则创建新通知
 	_is_showing_notification = true
-	
-	
 	var notif = NOTIFICATION_ITEM_SCENE.instantiate()
 	notif.set_message(message)
 	notif.process_mode = Node.PROCESS_MODE_ALWAYS
-	notif.get_child(0).play()
-	
 
 	var always_ui = get_node_or_null("/root/Main/AwaysUI")
 	if always_ui:
 		always_ui.add_child(notif)
 	else:
 		add_child(notif)
-# 只连接 finished 信号
-	print("【GM】尝试连接 finished 信号")
-	print("【GM】notif.has_signal('finished'):", notif.has_signal("finished"))
+
+	# 保存引用
+	_current_notification = notif
+
+	# 连接信号（只连一次）
 	notif.finished.connect(_on_notification_finished)
 	notif.get_node("AnimationPlayer").play("SlideInAndOut")
 	
