@@ -1,0 +1,132 @@
+[gd_scene load_steps=14 format=3 uid="uid://fp00avaex6sc"]
+
+[ext_resource type="Script" uid="uid://coq32qbyqch0t" path="res://scripts/enemy.gd" id="1_f87vc"]
+[ext_resource type="PackedScene" uid="uid://dg1lt7vuhj6ro" path="res://scenes/FloatingHealthBar.tscn" id="3_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://bjh6efcgkyr1q" path="res://resourses/anim_e.png" id="4_5uy6h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(0, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(256, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(512, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(768, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(1024, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(1280, 0, 256, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("4_5uy6h")
+region = Rect2(1280, 0, 256, 255)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otmr2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md484")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipns3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qclf")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8i8w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f87vc"]
+size = Vector2(62, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ra3w"]
+size = Vector2(168, 126)
+
+[node name="enemy" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 2
+script = ExtResource("1_f87vc")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 8
+position = Vector2(-2, -4)
+scale = Vector2(0.88333327, 0.88333327)
+sprite_frames = SubResource("SpriteFrames_otmr2")
+animation = &"attack"
+frame = 5
+frame_progress = 1.0
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+target_position = Vector2(64, 0)
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(0, 64)
+target_position = Vector2(64, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_f87vc")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["Hurtbox"]]
+collision_layer = 2
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_f87vc")
+
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+
+[node name="AttackCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ChargeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="VisionCheck" type="RayCast2D" parent="."]
+collision_mask = 5
+
+[node name="FloatingHealthBar" parent="." instance=ExtResource("3_4ra3w")]
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(53, 0)
+shape = SubResource("RectangleShape2D_4ra3w")
+
+[node name="ObstacleCheck" type="RayCast2D" parent="."]
+target_position = Vector2(64, 0)
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]
+[connection signal="timeout" from="AttackCooldownTimer" to="." method="_on_attack_cooldown_timer_timeout"]
+[connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]

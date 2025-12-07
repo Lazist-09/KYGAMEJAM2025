@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3 uid="uid://ced5yq5qgjoiu"]
+
+[ext_resource type="Script" uid="uid://rljcq3sern81" path="res://scripts/DebateUI.gd" id="1_kusi1"]
+
+[node name="DebateUI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kusi1")
+
+[node name="DialogueBox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -244.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AdvanceClickArea" type="Button" parent="DialogueBox"]
+layout_mode = 2
+mouse_filter = 1
+flat = true
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox/AdvanceClickArea"]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 244.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueBox/AdvanceClickArea/MarginContainer"]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="DialogueBox/AdvanceClickArea/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueBox/AdvanceClickArea/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 1
+bbcode_enabled = true
+
+[node name="NextPrompt" type="Label" parent="DialogueBox/AdvanceClickArea/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="OptionsContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionButtonA" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+
+[node name="OptionButtonB" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+
+[node name="OptionButtonC" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+
+[node name="ButtonCancel" type="Button" parent="OptionsContainer"]
+layout_mode = 2
+text = "取消"
+
+[node name="TimerBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_right = 4.0
+offset_bottom = 27.0
+fill_mode = 3
+
+[connection signal="meta_clicked" from="DialogueBox/AdvanceClickArea/MarginContainer/VBoxContainer/DialogueText" to="." method="_on_dialogue_meta_clicked"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdhqqaopid6n2"]
+
+[ext_resource type="Script" uid="uid://ccjhuy6m7i7gs" path="res://scripts/NodeBullet.gd" id="1_gmk1b"]
+[ext_resource type="Texture2D" uid="uid://csew1okri4yc" path="res://resourses/Node.png" id="2_gmk1b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gmk1b"]
+radius = 2.0
+height = 24.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_gmk1b")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 8
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gmk1b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_gmk1b")

@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3cnldq1i3pth"]
+
+[ext_resource type="PackedScene" uid="uid://dhfyt6o2odfsu" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://fp00avaex6sc" path="res://scene/enemy.tscn" id="2_v0l8b"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_itxqv"]
+distance = 25.0
+
+[node name="level_test" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_itxqv")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 2.0
+
+[node name="AttackCooldownTimer" type="Timer" parent="Player"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 207)
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, 25)
+shape = SubResource("WorldBoundaryShape2D_itxqv")
+
+[node name="enemy" parent="." instance=ExtResource("2_v0l8b")]
+position = Vector2(472, 1)

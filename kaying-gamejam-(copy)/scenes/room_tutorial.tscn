@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=4 uid="uid://bdf0tqg8r0tdd"]
+
+[ext_resource type="Script" uid="uid://dudkcm2jh7qhl" path="res://scripts/room_puzzle.gd" id="1_fokyu"]
+[ext_resource type="TileSet" uid="uid://hfisc5p6ddwr" path="res://resourses/Tile.tres" id="2_3t2re"]
+[ext_resource type="PackedScene" uid="uid://rxxiimxmx6hi" path="res://scenes/PowerSourceNode.tscn" id="3_qanlj"]
+[ext_resource type="PackedScene" uid="uid://bp2nm0awj72ts" path="res://scenes/enemy_spawner.tscn" id="4_scprq"]
+[ext_resource type="PackedScene" uid="uid://23fspxu80yd1" path="res://scenes/parallax_background.tscn" id="5_sjpnf"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="6_0t74g"]
+[ext_resource type="PackedScene" uid="uid://fp00avaex6sc" path="res://scenes/enemy.tscn" id="8_sjpnf"]
+[ext_resource type="PackedScene" uid="uid://dpyxewpk2kxww" path="res://scenes/BaseStation.tscn" id="9_0t74g"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xfvo1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3v8w"]
+size = Vector2(2291, 1223)
+
+[node name="room_tutorial" type="Node2D"]
+script = ExtResource("1_fokyu")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." groups=["World"]]
+z_index = 1
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD6/wAAAAAAAAAAAAAGAAAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD2/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD0/wAAAAAAAAAAAADz/wAAAAAAAAAAAADy/wAAAAAAAAAAAADx/wAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAADu/wAAAAAAAAAAAADv/wAAAAAAAAAAAADw/wAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAADt/wAAAAAAAAAAAADs/wAAAAAAAAAAAADr/wAAAAAAAAAAAADq/wAAAAAAAAAAAADp/wAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAADo/wAAAAAAAAAAAADn/wAAAAAAAAAAAADm/wAAAAAAAAAAAADl/wAAAAAAAAAAAADk/wAAAAAAAAAAAADj/wAAAAAAAAAAAADi/wAAAAAAAAAAAADh/wAAAAAAAAAAAADg/wAAAAAAAAAAAAAeAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAgAAAAAAAAAAAAAADf/wAAAAAAAAAAAADe/wAAAAAAAAAAAADc/wAAAAAAAAAAAADd/wAAAAAAAAAAAADb/wAAAAAAAAAAAADa/wAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAD3//7/AAAAAAAAAAD5//7/AAAAAAAAAAA=")
+tile_set = ExtResource("2_3t2re")
+
+[node name="PowerSourceNode" parent="." instance=ExtResource("3_qanlj")]
+position = Vector2(1057, -65)
+is_exit_node = true
+
+[node name="PowerSourceNode2" parent="." instance=ExtResource("3_qanlj")]
+position = Vector2(-1439, -64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1727, -7)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(1664, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="EnemySpawner" parent="." node_paths=PackedStringArray("spawn_bounds", "spawn_bounds_shape") instance=ExtResource("4_scprq")]
+spawn_interval = 50.0
+spawn_bounds = NodePath("../SpawnBounds")
+spawn_bounds_shape = NodePath("../SpawnBounds/CollisionShape2D")
+
+[node name="SpawnBounds" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnBounds"]
+position = Vector2(4.5, -601.5)
+shape = SubResource("RectangleShape2D_h3v8w")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("5_sjpnf")]
+z_index = -1
+position = Vector2(0, 8)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasModulate"]
+energy = 0.1
+texture = ExtResource("6_0t74g")
+texture_scale = 50.0
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-1646, -175)
+
+[node name="enemy" parent="." instance=ExtResource("8_sjpnf")]
+position = Vector2(-481, -66)
+
+[node name="BaseStation" parent="." instance=ExtResource("9_0t74g")]

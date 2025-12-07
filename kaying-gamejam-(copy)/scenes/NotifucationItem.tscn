@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwsfnnpau3ew7"]
+
+[ext_resource type="Script" uid="uid://ms56pf4d7pgv" path="res://scenes/notifucation_item.gd" id="1_gf3g5"]
+[ext_resource type="AudioStream" uid="uid://c6qnclex6cjcw" path="res://sounds/electric_shock3.mp3" id="2_3os71"]
+
+[sub_resource type="Animation" id="Animation_gf3g5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-304, 105)]
+}
+
+[sub_resource type="Animation" id="Animation_qwgrt"]
+resource_name = "SlideInAndOut"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-300, 105), Vector2(0, 105), Vector2(0, 105), Vector2(-300, 105)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3os71"]
+_data = {
+&"RESET": SubResource("Animation_gf3g5"),
+&"SlideInAndOut": SubResource("Animation_qwgrt")
+}
+
+[node name="NotifucationItem" type="Panel"]
+process_mode = 3
+anchors_preset = -1
+anchor_top = 0.2
+anchor_bottom = 0.3
+offset_left = -304.0
+offset_top = -24.600006
+offset_right = 36.0
+offset_bottom = 15.399994
+grow_vertical = 2
+script = ExtResource("1_gf3g5")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_3os71")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MessageLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "test"
+autowrap_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3os71")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

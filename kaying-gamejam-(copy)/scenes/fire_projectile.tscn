@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3sj8eqlbhakw"]
+
+[ext_resource type="Script" uid="uid://biqy057mtro21" path="res://scripts/fire_projectile.gd" id="1_2w072"]
+[ext_resource type="Texture2D" uid="uid://ilggynonmv6d" path="res://resourses/bullet.png" id="2_yx85x"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="3_cpwk4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cpwk4"]
+radius = 19.0
+height = 164.0
+
+[node name="Fire_projectile" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_2w072")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+texture = ExtResource("2_yx85x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_cpwk4")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.9843137, 0.58431375, 0.22745098, 1)
+energy = 0.8
+texture = ExtResource("3_cpwk4")
+texture_scale = 4.0

@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://dpyxewpk2kxww"]
+
+[ext_resource type="Script" uid="uid://bf387jyvlec6j" path="res://scripts/BaseStation.gd" id="1_sbcpe"]
+[ext_resource type="Texture2D" uid="uid://cf62f2xveenm3" path="res://resourses/State.png" id="1_y761p"]
+[ext_resource type="Texture2D" uid="uid://blr0nep4snn7k" path="res://resourses/interact_prom.png" id="2_42mmd"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="4_iu1fa"]
+[ext_resource type="AudioStream" uid="uid://bvq8kpm2xhpo1" path="res://sounds/deep_bass_vib.mp3" id="5_v6vfi"]
+[ext_resource type="AudioStream" uid="uid://d2tufqrd0h0a6" path="res://sounds/pushing_buttons.mp3" id="6_v2mj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iviqo"]
+size = Vector2(124, 228)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iu1fa"]
+size = Vector2(1151, 261)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbcpe"]
+size = Vector2(216, 79)
+
+[node name="BaseStation" type="Area2D"]
+collision_mask = 7
+script = ExtResource("1_sbcpe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-23, -325)
+texture = ExtResource("1_y761p")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 133
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(-3, -141)
+shape = SubResource("RectangleShape2D_iviqo")
+
+[node name="InteractionPrompt" type="Sprite2D" parent="."]
+visible = false
+z_index = 12
+position = Vector2(-53, -168)
+scale = Vector2(0.77272725, 0.77272725)
+texture = ExtResource("2_42mmd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["World"]]
+position = Vector2(-23.5, -133.5)
+shape = SubResource("RectangleShape2D_iu1fa")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(1, -41)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_sbcpe")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(6, -317)
+color = Color(0.85430586, 1, 1, 1)
+texture = ExtResource("4_iu1fa")
+texture_scale = 20.0
+
+[node name="A" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_v6vfi")
+
+[node name="B" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_v2mj5")

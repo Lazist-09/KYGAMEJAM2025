@@ -1,0 +1,158 @@
+[gd_scene load_steps=4 format=3 uid="uid://ly0nkpw8jqgt"]
+
+[ext_resource type="Script" uid="uid://dpxy8la56l3sn" path="res://scripts/fight_ui.gd" id="1_0e1rg"]
+[ext_resource type="Texture2D" uid="uid://bwb7qjj5bbdlv" path="res://resourses/shift.png" id="2_aib3e"]
+[ext_resource type="Texture2D" uid="uid://cm1haaif7widu" path="res://resourses/SlashDashIcon1.png" id="3_ly8x2"]
+
+[node name="FightUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0e1rg")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.8
+anchor_right = 0.4
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PlayerHealthPanel" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PlayerHealthPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PlayerHealthPanel"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "HP:"
+
+[node name="PlayerHPBar" type="ProgressBar" parent="MarginContainer/PlayerHealthPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="HPnum" type="Label" parent="MarginContainer/PlayerHealthPanel/PlayerHPBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerMPPanel" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PlayerMPPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PlayerMPPanel"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "MP:"
+
+[node name="PlayerMPBar" type="ProgressBar" parent="MarginContainer/PlayerMPPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="MPnum" type="Label" parent="MarginContainer/PlayerMPPanel/PlayerMPBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.8
+
+[node name="BossHealthPanel" type="HBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer2/BossHealthPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/BossHealthPanel"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "Boss"
+
+[node name="BossHPBar" type="ProgressBar" parent="MarginContainer2/BossHealthPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="HPnum" type="Label" parent="MarginContainer2/BossHealthPanel/BossHPBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ActionPanel" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.8
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -0.5
+offset_bottom = 0.5
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="DashIcon" type="TextureRect" parent="ActionPanel"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("2_aib3e")
+
+[node name="SkillIcon" type="TextureRect" parent="ActionPanel"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+texture = ExtResource("3_ly8x2")

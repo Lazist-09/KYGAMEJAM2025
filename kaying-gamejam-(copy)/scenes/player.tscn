@@ -1,0 +1,98 @@
+[gd_scene load_steps=11 format=3 uid="uid://dhfyt6o2odfsu"]
+
+[ext_resource type="Script" uid="uid://ba07t3ao3k2he" path="res://scripts/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="3_qhqgy"]
+[ext_resource type="SpriteFrames" uid="uid://ddy8pfn8w0skc" path="res://resourses/PlayerSpriteFrames.tres" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://u3g8ji481nb5" path="res://sounds/swing1.mp3" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://c762msgmuk6wi" path="res://sounds/stabbing.mp3" id="5_smehm"]
+[ext_resource type="AudioStream" uid="uid://b175dkrlorlme" path="res://sounds/swing2.mp3" id="6_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://c257sbg46xbyu" path="res://sounds/kungfu_wind1.mp3" id="7_y4r1p"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 21.5
+height = 123.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjaqi"]
+size = Vector2(201, 145)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvtld"]
+size = Vector2(167, 146)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+z_index = 10
+collision_layer = 4
+script = ExtResource("1_hjaqi")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("CapsuleShape2D_qhqgy")
+
+[node name="AttackCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Player_Attack"]]
+position = Vector2(67, 0)
+collision_layer = 128
+collision_mask = 7
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_hjaqi")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+position = Vector2(67, 0)
+collision_layer = 128
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("RectangleShape2D_fvtld")
+
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+visible = false
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+
+[node name="JumpBufferTimer" type="Timer" parent="."]
+
+[node name="DashCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 0.8
+texture = ExtResource("3_qhqgy")
+texture_scale = 2.0
+
+[node name="SlashCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("4_dqkch")
+animation = &"knockback"
+offset = Vector2(-10, -11)
+
+[node name="AudioPlayers" type="Node2D" parent="."]
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="AudioPlayers"]
+stream = ExtResource("4_fjrip")
+
+[node name="Dash" type="AudioStreamPlayer2D" parent="AudioPlayers"]
+stream = ExtResource("5_smehm")
+
+[node name="Skill" type="AudioStreamPlayer2D" parent="AudioPlayers"]
+stream = ExtResource("6_ur7pv")
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="AudioPlayers"]
+stream = ExtResource("7_y4r1p")
+
+[connection signal="area_entered" from="InteractionArea" to="." method="_on_interaction_area_area_entered"]
+[connection signal="area_exited" from="InteractionArea" to="." method="_on_interaction_area_area_exited"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="timeout" from="JumpBufferTimer" to="." method="_on_jump_buffer_timer_timeout"]
+[connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
+[connection signal="timeout" from="SlashCooldownTimer" to="." method="_on_slash_cooldown_timer_timeout"]

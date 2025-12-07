@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=4 uid="uid://picybxw3e00t"]
+
+[ext_resource type="Script" uid="uid://cfoneac8ambod" path="res://scripts/room_boss.gd" id="1_8utp8"]
+[ext_resource type="TileSet" uid="uid://hfisc5p6ddwr" path="res://resourses/Tile.tres" id="1_alhx7"]
+[ext_resource type="PackedScene" uid="uid://23fspxu80yd1" path="res://scenes/parallax_background.tscn" id="3_8utp8"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="5_yk515"]
+[ext_resource type="PackedScene" uid="uid://dc3dh4cgr5ltn" path="res://scenes/DebateManager.tscn" id="7_8utp8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xfvo1"]
+
+[node name="room_boss" type="Node2D"]
+script = ExtResource("1_8utp8")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." groups=["World"]]
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD6/wAAAAAAAAAAAAAGAAAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD2/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD0/wAAAAAAAAAAAADz/wAAAAAAAAAAAADy/wAAAAAAAAAAAADx/wAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAADu/wAAAAAAAAAAAADv/wAAAAAAAAAAAADw/wAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAADt/wAAAAAAAAAAAADs/wAAAAAAAAAAAADr/wAAAAAAAAAAAADq/wAAAAAAAAAAAADp/wAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAADo/wAAAAAAAAAAAADn/wAAAAAAAAAAAADm/wAAAAAAAAAAAADl/wAAAAAAAAAAAADk/wAAAAAAAAAAAADj/wAAAAAAAAAAAADi/wAAAAAAAAAAAADh/wAAAAAAAAAAAADg/wAAAAAAAAAAAAAeAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAgAAAAAAAAAAAAAADf/wAAAAAAAAAAAADe/wAAAAAAAAAAAADc/wAAAAAAAAAAAADd/wAAAAAAAAAAAADb/wAAAAAAAAAAAADa/wAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAVAPv/AAAAAAAAAAAWAPv/AAAAAAAAAAAYAP7/AAAAAAAAAAAZAP3/AAAAAAAAAADl//z/AAAAAAAAAADm//3/AAAAAAAAAAAOAPv/AAAAAAAAAAANAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAARAPv/AAAAAAAAAADp//z/AAAAAAAAAADq//z/AAAAAAAAAADr//z/AAAAAAAAAADt//r/AAAAAAAAAADu//r/AAAAAAAAAADw//v/AAAAAAAAAADx//v/AAAAAAAAAADy//v/AAAAAAAAAAD0//z/AAAAAAAAAAD2//z/AAAAAAAAAAA=")
+tile_set = ExtResource("1_alhx7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1727, -7)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(1664, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("3_8utp8")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasModulate"]
+energy = 0.2
+texture = ExtResource("5_yk515")
+texture_scale = 50.0
+
+[node name="DebateManager" parent="." instance=ExtResource("7_8utp8")]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-1544, -129)
+
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(2, -154)

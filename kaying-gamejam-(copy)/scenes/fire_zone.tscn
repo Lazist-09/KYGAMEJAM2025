@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7q5br5wpbb1s"]
+
+[ext_resource type="Texture2D" uid="uid://c3uhwwdi2rrb1" path="res://resourses/fire.png" id="1_48gl5"]
+[ext_resource type="Script" uid="uid://c8oxhom0t7afo" path="res://scripts/fire_zone.gd" id="1_oakt0"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="2_oakt0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kvjp3"]
+size = Vector2(63, 64)
+
+[node name="FireZone" type="Area2D" groups=["FireHazard"]]
+collision_mask = 5
+script = ExtResource("1_oakt0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_kvjp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_48gl5")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.9843137, 0.58431375, 0.22745098, 1)
+energy = 0.8
+texture = ExtResource("2_oakt0")
+texture_scale = 4.0

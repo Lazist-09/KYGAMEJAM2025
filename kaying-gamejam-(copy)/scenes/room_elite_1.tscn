@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=4 uid="uid://coby2oebsxttx"]
+
+[ext_resource type="Script" uid="uid://vhsiqgk0bbky" path="res://scripts/room_elite.gd" id="1_lfjwa"]
+[ext_resource type="TileSet" uid="uid://hfisc5p6ddwr" path="res://resourses/Tile.tres" id="1_xu3w8"]
+[ext_resource type="PackedScene" uid="uid://23fspxu80yd1" path="res://scenes/parallax_background.tscn" id="3_xu3w8"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="5_jlwc4"]
+[ext_resource type="PackedScene" uid="uid://cnatag5spmwl7" path="res://scenes/enemy_elite_1.tscn" id="5_na273"]
+[ext_resource type="AudioStream" uid="uid://ue2ib8ne2x5b" path="res://sounds/404_フリーズ_コード.mp3" id="6_lfjwa"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xfvo1"]
+
+[node name="room_puzzle_2" type="Node2D"]
+script = ExtResource("1_lfjwa")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." groups=["World"]]
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD6/wAAAAAAAAAAAAAGAAAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD2/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD0/wAAAAAAAAAAAADz/wAAAAAAAAAAAADy/wAAAAAAAAAAAADx/wAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAADu/wAAAAAAAAAAAADv/wAAAAAAAAAAAADw/wAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAADt/wAAAAAAAAAAAADs/wAAAAAAAAAAAADr/wAAAAAAAAAAAADq/wAAAAAAAAAAAADp/wAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAADo/wAAAAAAAAAAAADn/wAAAAAAAAAAAADm/wAAAAAAAAAAAADl/wAAAAAAAAAAAADk/wAAAAAAAAAAAADj/wAAAAAAAAAAAADi/wAAAAAAAAAAAADh/wAAAAAAAAAAAADg/wAAAAAAAAAAAAAeAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAgAAAAAAAAAAAAAADf/wAAAAAAAAAAAADe/wAAAAAAAAAAAADc/wAAAAAAAAAAAADd/wAAAAAAAAAAAADb/wAAAAAAAAAAAADa/wAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAVAPv/AAAAAAAAAAAWAPv/AAAAAAAAAAAYAP7/AAAAAAAAAAAZAP3/AAAAAAAAAADl//z/AAAAAAAAAADm//3/AAAAAAAAAAAOAPv/AAAAAAAAAAANAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAARAPv/AAAAAAAAAADp//z/AAAAAAAAAADq//z/AAAAAAAAAADr//z/AAAAAAAAAADt//r/AAAAAAAAAADu//r/AAAAAAAAAADw//v/AAAAAAAAAADx//v/AAAAAAAAAADy//v/AAAAAAAAAAD0//z/AAAAAAAAAAD2//z/AAAAAAAAAAA=")
+tile_set = ExtResource("1_xu3w8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1727, -7)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(1664, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("WorldBoundaryShape2D_xfvo1")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("3_xu3w8")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasModulate"]
+energy = 0.2
+texture = ExtResource("5_jlwc4")
+texture_scale = 50.0
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-1526, -141)
+
+[node name="enemy_elite_1" parent="." instance=ExtResource("5_na273")]
+position = Vector2(1, -81)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_lfjwa")
+autoplay = true

@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://jbkgmb32sw2v"]
+
+[ext_resource type="Script" uid="uid://db5xjy13hries" path="res://scripts/TransmitterNode.gd" id="1_te24b"]
+[ext_resource type="Texture2D" uid="uid://csew1okri4yc" path="res://resourses/Node.png" id="2_g3x0o"]
+[ext_resource type="Texture2D" uid="uid://blr0nep4snn7k" path="res://resourses/interact_prom.png" id="3_elgt2"]
+[ext_resource type="Texture2D" uid="uid://bect2sqm5j0j0" path="res://resourses/light.png" id="4_h48a6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g3x0o"]
+radius = 7.9402122
+height = 42.97905
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g3x0o"]
+radius = 13.453624
+
+[node name="TransmitterNode" type="Area2D"]
+position = Vector2(1.9073486e-06, 9.313794e-10)
+rotation = -1.5707964
+collision_layer = 4
+collision_mask = 133
+script = ExtResource("1_te24b")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 12
+texture = ExtResource("2_g3x0o")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0.05812662, 2.5104716)
+shape = SubResource("CapsuleShape2D_g3x0o")
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 133
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_g3x0o")
+
+[node name="InteractionPrompt" type="Sprite2D" parent="."]
+visible = false
+z_index = 12
+position = Vector2(-30, -34)
+scale = Vector2(0.77272725, 0.77272725)
+texture = ExtResource("3_elgt2")
+
+[node name="RangeLine" type="Line2D" parent="."]
+visible = false
+z_index = 4
+closed = true
+width = 2.0
+default_color = Color(0, 0.9920456, 0.9138015, 0.4)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, -20)
+
+[node name="RayCast2D" type="RayCast2D" parent="Marker2D"]
+scale = Vector2(1.0000001, 1.0000001)
+collision_mask = 7
+
+[node name="Line2D" type="Line2D" parent="Marker2D"]
+z_index = 12
+scale = Vector2(1.0000001, 1.0000001)
+points = PackedVector2Array(0, 0)
+width = 2.0
+default_color = Color(0, 1, 1, 1)
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0.05812662, 2.5104716)
+shape = SubResource("CapsuleShape2D_g3x0o")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+light_mask = 2
+position = Vector2(1.0000006, -13.000002)
+color = Color(0.6651851, 1, 1, 1)
+texture = ExtResource("4_h48a6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
